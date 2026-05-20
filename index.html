@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eNPS Dashboard — удовлетворенность сотрудников</title>
+  <meta name="description" content="Презентация результатов анализа данных об удовлетворенности сотрудников по метрике eNPS." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="На главную">
+        <img src="assets/logo.svg" alt="Логотип eNPS" />
+        <span>PeoplePulse eNPS</span>
+      </a>
+      <nav class="nav">
+        <a href="#dashboard">Дашборд</a>
+        <a href="#analysis">Анализ</a>
+        <a href="#recommendations">Рекомендации</a>
+        <a href="#data">Данные</a>
+      </nav>
+      <button class="ghost-btn" id="themeToggle" type="button">🌙 Тема</button>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Презентация результатов HR-аналитики</p>
+          <h1>Анализ удовлетворенности сотрудников по eNPS</h1>
+          <p class="hero-text">
+            Интерактивный сайт показывает уровень лояльности сотрудников, распределение ответов,
+            проблемные зоны и рекомендации для улучшения внутренней среды компании.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#dashboard">Открыть результаты</a>
+            <button class="secondary-btn" id="printReport" type="button">Скачать / распечатать отчет</button>
+          </div>
+        </div>
+
+        <div class="hero-card glass-card">
+          <div class="score-ring" id="heroRing" aria-label="Итоговый eNPS">
+            <span id="heroScore">0</span>
+          </div>
+          <h2>Итоговый eNPS</h2>
+          <p id="heroStatus">Расчет выполняется...</p>
+        </div>
+      </section>
+
+      <section class="section compact">
+        <div class="section-heading">
+          <p class="eyebrow">Что такое eNPS</p>
+          <h2>Одна метрика, которая показывает лояльность команды</h2>
+        </div>
+        <div class="info-grid">
+          <article class="info-card">
+            <span class="tag green">Промоутеры</span>
+            <h3>Оценка 9–10</h3>
+            <p>Сотрудники, которые готовы рекомендовать компанию как место работы.</p>
+          </article>
+          <article class="info-card">
+            <span class="tag yellow">Нейтральные</span>
+            <h3>Оценка 7–8</h3>
+            <p>В целом довольны, но их лояльность нестабильна и зависит от условий.</p>
+          </article>
+          <article class="info-card">
+            <span class="tag red">Критики</span>
+            <h3>Оценка 0–6</h3>
+            <p>Сотрудники с низкой удовлетворенностью и высоким риском выгорания.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="dashboard">
+        <div class="section-heading row-heading">
+          <div>
+            <p class="eyebrow">Дашборд</p>
+            <h2>Ключевые показатели исследования</h2>
+          </div>
+          <div class="filters">
+            <label for="departmentFilter">Отдел</label>
+            <select id="departmentFilter">
+              <option value="all">Все отделы</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">eNPS</span>
+            <strong id="kpiEnps">0</strong>
+            <p id="kpiEnpsText">—</p>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Участников</span>
+            <strong id="kpiResponses">0</strong>
+            <p>ответов в выборке</p>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Средняя оценка</span>
+            <strong id="kpiAverage">0.0</strong>
+            <p>по шкале от 0 до 10</p>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Удовлетворенность</span>
+            <strong id="kpiSatisfaction">0.0</strong>
+            <p>средний балл из 5</p>
+          </article>
+        </div>
+
+        <div class="chart-grid">
+          <article class="panel">
+            <div class="panel-title">
+              <h3>Структура ответов</h3>
+              <span id="distributionLabel">Все отделы</span>
+            </div>
+            <canvas id="distributionChart" width="420" height="300"></canvas>
+            <div class="legend">
+              <span><i class="dot green"></i>Промоутеры</span>
+              <span><i class="dot yellow"></i>Нейтральные</span>
+              <span><i class="dot red"></i>Критики</span>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <h3>eNPS по отделам</h3>
+              <span>сравнение команд</span>
+            </div>
+            <canvas id="departmentChart" width="560" height="320"></canvas>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="analysis">
+        <div class="section-heading">
+          <p class="eyebrow">Аналитический вывод</p>
+          <h2>Что показывают результаты</h2>
+        </div>
+
+        <div class="analysis-grid">
+          <article class="panel insight-panel">
+            <h3>Автоматический отчет</h3>
+            <p id="insightText">
+              После расчета здесь появится краткое объяснение уровня eNPS и основных факторов.
+            </p>
+            <ul class="check-list" id="insightList"></ul>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <h3>Динамика eNPS</h3>
+              <span>по месяцам</span>
+            </div>
+            <canvas id="trendChart" width="560" height="320"></canvas>
+          </article>
+        </div>
+
+        <article class="panel heatmap-panel">
+          <div class="panel-title">
+            <h3>Матрица факторов удовлетворенности</h3>
+            <span>средний балл из 5</span>
+          </div>
+          <div class="heatmap-wrap">
+            <table class="heatmap" id="heatmapTable">
+              <thead>
+                <tr>
+                  <th>Отдел</th>
+                  <th>Общая удовлетворенность</th>
+                  <th>Work-life balance</th>
+                  <th>Руководство</th>
+                  <th>Карьерный рост</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="recommendations">
+        <div class="section-heading">
+          <p class="eyebrow">Рекомендации</p>
+          <h2>План улучшения eNPS</h2>
+        </div>
+
+        <div class="timeline">
+          <article>
+            <span>01</span>
+            <h3>Собрать обратную связь</h3>
+            <p>Провести короткие интервью с критиками и нейтральными сотрудниками, чтобы уточнить причины низких оценок.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Снизить нагрузку</h3>
+            <p>Проверить переработки, распределение задач и сроки. Это особенно важно для отделов с низким eNPS.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Усилить коммуникацию</h3>
+            <p>Добавить регулярные встречи с руководителями, понятные цели и прозрачность решений.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Развивать сотрудников</h3>
+            <p>Создать индивидуальные планы развития, обучение и понятные карьерные траектории.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="data">
+        <div class="section-heading row-heading">
+          <div>
+            <p class="eyebrow">Работа с данными</p>
+            <h2>Загрузи свои CSV-данные</h2>
+          </div>
+          <button class="secondary-btn" id="resetData" type="button">Вернуть демо-данные</button>
+        </div>
+
+        <div class="data-panel">
+          <div>
+            <h3>Формат CSV</h3>
+            <p>
+              Можно загрузить файл с колонками:
+              <code>department, score, satisfaction, workLife, management, growth, month</code>.
+              Оценка <code>score</code> должна быть от 0 до 10.
+            </p>
+          </div>
+          <label class="upload-box">
+            <input type="file" id="csvUpload" accept=".csv" />
+            <span>Выбрать CSV-файл</span>
+            <small id="uploadStatus">Сейчас используются встроенные демо-данные.</small>
+          </label>
+        </div>
+
+        <div class="sample-table-wrap">
+          <table class="sample-table" id="sampleTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Отдел</th>
+                <th>eNPS-оценка</th>
+                <th>Удовлетворенность</th>
+                <th>Месяц</th>
+                <th>Комментарий</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>PeoplePulse eNPS — учебный проект для презентации результатов анализа данных.</p>
+      <a href="#home">Наверх ↑</a>
+    </footer>
+  </div>
+
+  <script id="initialData" type="application/json">[{"id": 1, "department": "Support", "score": 2, "satisfaction": 1.3, "workLife": 1, "management": 1, "growth": 1, "month": "Май", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 2, "department": "Finance", "score": 6, "satisfaction": 2.3, "workLife": 1.8, "management": 2.2, "growth": 1.4, "month": "Февраль", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 3, "department": "Support", "score": 7, "satisfaction": 3.2, "workLife": 3.0, "management": 2.8, "growth": 3.4, "month": "Февраль", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 4, "department": "Marketing", "score": 6, "satisfaction": 2.4, "workLife": 2.9, "management": 2.1, "growth": 1.6, "month": "Январь", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 5, "department": "Sales", "score": 8, "satisfaction": 4.1, "workLife": 4.3, "management": 4.0, "growth": 4.5, "month": "Апрель", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 6, "department": "Finance", "score": 5, "satisfaction": 2.5, "workLife": 2.9, "management": 2.2, "growth": 1.8, "month": "Январь", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 7, "department": "Support", "score": 4, "satisfaction": 1.7, "workLife": 1, "management": 1.3, "growth": 1, "month": "Март", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 8, "department": "Support", "score": 9, "satisfaction": 3.8, "workLife": 3.5, "management": 3.9, "growth": 3.8, "month": "Январь", "comment": "Хочется больше обратной связи и обучения."}, {"id": 9, "department": "Support", "score": 3, "satisfaction": 1.7, "workLife": 1.1, "management": 1.5, "growth": 2.1, "month": "Май", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 10, "department": "Support", "score": 5, "satisfaction": 2.7, "workLife": 2.0, "management": 3.0, "growth": 2.8, "month": "Апрель", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 11, "department": "IT", "score": 6, "satisfaction": 3.4, "workLife": 3.8, "management": 3.1, "growth": 3.4, "month": "Апрель", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 12, "department": "Marketing", "score": 4, "satisfaction": 1.5, "workLife": 1.7, "management": 1.4, "growth": 1.6, "month": "Апрель", "comment": "Хочется больше обратной связи и обучения."}, {"id": 13, "department": "Marketing", "score": 7, "satisfaction": 3.9, "workLife": 3.3, "management": 3.8, "growth": 4.0, "month": "Январь", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 14, "department": "Support", "score": 3, "satisfaction": 1.7, "workLife": 1.7, "management": 1.5, "growth": 1.6, "month": "Апрель", "comment": "Хочется больше обратной связи и обучения."}, {"id": 15, "department": "Sales", "score": 10, "satisfaction": 5, "workLife": 4.2, "management": 5, "growth": 5, "month": "Май", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 16, "department": "Support", "score": 5, "satisfaction": 2.1, "workLife": 1.5, "management": 1.4, "growth": 2.1, "month": "Март", "comment": "Хочется больше обратной связи и обучения."}, {"id": 17, "department": "HR", "score": 8, "satisfaction": 3.3, "workLife": 3.4, "management": 3.6, "growth": 3.1, "month": "Февраль", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 18, "department": "Sales", "score": 9, "satisfaction": 4.2, "workLife": 4.5, "management": 4.1, "growth": 3.3, "month": "Март", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 19, "department": "IT", "score": 4, "satisfaction": 1.8, "workLife": 2.4, "management": 2.1, "growth": 1.2, "month": "Февраль", "comment": "Хочется больше обратной связи и обучения."}, {"id": 20, "department": "IT", "score": 4, "satisfaction": 1.9, "workLife": 1.2, "management": 2.1, "growth": 2.0, "month": "Февраль", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 21, "department": "Marketing", "score": 10, "satisfaction": 4.2, "workLife": 4.1, "management": 4.2, "growth": 4.6, "month": "Май", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 22, "department": "Support", "score": 3, "satisfaction": 1.2, "workLife": 1.8, "management": 1.3, "growth": 1, "month": "Май", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 23, "department": "IT", "score": 6, "satisfaction": 2.3, "workLife": 1.5, "management": 2.3, "growth": 2.2, "month": "Январь", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 24, "department": "Support", "score": 7, "satisfaction": 3.0, "workLife": 3.5, "management": 3.3, "growth": 2.2, "month": "Февраль", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 25, "department": "Support", "score": 6, "satisfaction": 2.9, "workLife": 3.1, "management": 3.3, "growth": 2.7, "month": "Февраль", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 26, "department": "Marketing", "score": 5, "satisfaction": 1.9, "workLife": 1.7, "management": 1.7, "growth": 1.6, "month": "Январь", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 27, "department": "Support", "score": 10, "satisfaction": 4.2, "workLife": 4.0, "management": 3.9, "growth": 4.4, "month": "Февраль", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 28, "department": "HR", "score": 8, "satisfaction": 3.3, "workLife": 2.8, "management": 3.2, "growth": 3.5, "month": "Январь", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 29, "department": "Finance", "score": 2, "satisfaction": 1.2, "workLife": 1.2, "management": 1, "growth": 1, "month": "Февраль", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 30, "department": "Marketing", "score": 8, "satisfaction": 3.4, "workLife": 3.2, "management": 2.8, "growth": 3.0, "month": "Апрель", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 31, "department": "Marketing", "score": 6, "satisfaction": 3.1, "workLife": 3.3, "management": 3.3, "growth": 3.1, "month": "Апрель", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 32, "department": "HR", "score": 7, "satisfaction": 3.8, "workLife": 3.8, "management": 3.8, "growth": 3.9, "month": "Январь", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 33, "department": "Finance", "score": 6, "satisfaction": 3.3, "workLife": 3.2, "management": 2.7, "growth": 3.1, "month": "Февраль", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 34, "department": "Finance", "score": 1, "satisfaction": 1, "workLife": 1, "management": 1.4, "growth": 1, "month": "Май", "comment": "Хочется больше обратной связи и обучения."}, {"id": 35, "department": "IT", "score": 9, "satisfaction": 4.1, "workLife": 4.1, "management": 4.0, "growth": 4.4, "month": "Февраль", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 36, "department": "Support", "score": 5, "satisfaction": 2.1, "workLife": 1.5, "management": 2.2, "growth": 1.8, "month": "Январь", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 37, "department": "Marketing", "score": 8, "satisfaction": 3.8, "workLife": 3.1, "management": 3.7, "growth": 3.6, "month": "Февраль", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 38, "department": "IT", "score": 10, "satisfaction": 4.5, "workLife": 3.9, "management": 4.8, "growth": 4.5, "month": "Май", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 39, "department": "Finance", "score": 0, "satisfaction": 1, "workLife": 1, "management": 1.1, "growth": 1.3, "month": "Февраль", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 40, "department": "IT", "score": 10, "satisfaction": 4.9, "workLife": 4.3, "management": 4.5, "growth": 4.3, "month": "Март", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 41, "department": "Support", "score": 7, "satisfaction": 3.0, "workLife": 2.9, "management": 3.4, "growth": 3.2, "month": "Январь", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 42, "department": "Marketing", "score": 9, "satisfaction": 3.6, "workLife": 3.3, "management": 3.1, "growth": 4.0, "month": "Февраль", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 43, "department": "Marketing", "score": 8, "satisfaction": 3.6, "workLife": 2.8, "management": 3.0, "growth": 3.8, "month": "Февраль", "comment": "Хочется больше обратной связи и обучения."}, {"id": 44, "department": "IT", "score": 10, "satisfaction": 4.7, "workLife": 4.1, "management": 4.2, "growth": 4.2, "month": "Январь", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 45, "department": "HR", "score": 9, "satisfaction": 4.4, "workLife": 4.1, "management": 4.4, "growth": 4.6, "month": "Май", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 46, "department": "HR", "score": 10, "satisfaction": 4.3, "workLife": 3.7, "management": 4.6, "growth": 3.6, "month": "Апрель", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 47, "department": "HR", "score": 9, "satisfaction": 4.0, "workLife": 4.5, "management": 4.3, "growth": 4.2, "month": "Февраль", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 48, "department": "HR", "score": 9, "satisfaction": 3.7, "workLife": 4.1, "management": 4.0, "growth": 3.1, "month": "Апрель", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 49, "department": "Sales", "score": 9, "satisfaction": 4.6, "workLife": 4.1, "management": 4.7, "growth": 4.2, "month": "Март", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 50, "department": "Sales", "score": 6, "satisfaction": 2.8, "workLife": 3.0, "management": 3.1, "growth": 2.3, "month": "Январь", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 51, "department": "Sales", "score": 4, "satisfaction": 2.5, "workLife": 2.1, "management": 1.9, "growth": 2.2, "month": "Март", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 52, "department": "Finance", "score": 10, "satisfaction": 4.2, "workLife": 4.7, "management": 3.7, "growth": 3.4, "month": "Апрель", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 53, "department": "Finance", "score": 10, "satisfaction": 4.7, "workLife": 4.9, "management": 4.9, "growth": 4.7, "month": "Март", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 54, "department": "IT", "score": 10, "satisfaction": 5, "workLife": 5, "management": 5, "growth": 4.3, "month": "Март", "comment": "Хочется больше обратной связи и обучения."}, {"id": 55, "department": "Sales", "score": 8, "satisfaction": 3.5, "workLife": 3.7, "management": 3.5, "growth": 2.8, "month": "Апрель", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 56, "department": "Support", "score": 9, "satisfaction": 4.3, "workLife": 3.9, "management": 4.3, "growth": 3.4, "month": "Март", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 57, "department": "Marketing", "score": 9, "satisfaction": 4.3, "workLife": 4.0, "management": 4.1, "growth": 4.3, "month": "Май", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 58, "department": "Support", "score": 3, "satisfaction": 1, "workLife": 1, "management": 1.1, "growth": 1, "month": "Февраль", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 59, "department": "Sales", "score": 5, "satisfaction": 2.0, "workLife": 1.2, "management": 1.6, "growth": 1.7, "month": "Январь", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 60, "department": "Marketing", "score": 10, "satisfaction": 4.7, "workLife": 4.9, "management": 4.5, "growth": 4.3, "month": "Февраль", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 61, "department": "Support", "score": 0, "satisfaction": 1, "workLife": 1.3, "management": 1, "growth": 1, "month": "Февраль", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 62, "department": "Finance", "score": 6, "satisfaction": 2.9, "workLife": 3.4, "management": 2.3, "growth": 2.2, "month": "Апрель", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 63, "department": "Finance", "score": 10, "satisfaction": 4.8, "workLife": 5, "management": 5, "growth": 4.7, "month": "Май", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 64, "department": "Finance", "score": 6, "satisfaction": 2.4, "workLife": 2.8, "management": 2.2, "growth": 2.5, "month": "Март", "comment": "Хочется больше обратной связи и обучения."}, {"id": 65, "department": "Marketing", "score": 8, "satisfaction": 3.5, "workLife": 2.8, "management": 3.1, "growth": 3.0, "month": "Март", "comment": "Хочется больше обратной связи и обучения."}, {"id": 66, "department": "IT", "score": 5, "satisfaction": 2.1, "workLife": 2.3, "management": 2.2, "growth": 1.3, "month": "Апрель", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 67, "department": "Finance", "score": 6, "satisfaction": 2.3, "workLife": 2.7, "management": 2.1, "growth": 2.4, "month": "Январь", "comment": "Хочется больше обратной связи и обучения."}, {"id": 68, "department": "Marketing", "score": 7, "satisfaction": 3.8, "workLife": 3.4, "management": 3.6, "growth": 4.1, "month": "Апрель", "comment": "Хочется больше обратной связи и обучения."}, {"id": 69, "department": "Support", "score": 8, "satisfaction": 4.1, "workLife": 4.6, "management": 4.0, "growth": 3.6, "month": "Апрель", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 70, "department": "Marketing", "score": 6, "satisfaction": 3.0, "workLife": 2.8, "management": 2.5, "growth": 2.7, "month": "Февраль", "comment": "Хочется больше обратной связи и обучения."}, {"id": 71, "department": "Finance", "score": 0, "satisfaction": 1, "workLife": 1, "management": 1, "growth": 1, "month": "Февраль", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 72, "department": "HR", "score": 3, "satisfaction": 1.3, "workLife": 1, "management": 1, "growth": 1.4, "month": "Апрель", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 73, "department": "Marketing", "score": 6, "satisfaction": 2.3, "workLife": 1.5, "management": 2.2, "growth": 2.7, "month": "Март", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 74, "department": "Support", "score": 1, "satisfaction": 1.1, "workLife": 1, "management": 1, "growth": 1, "month": "Январь", "comment": "Хочется больше обратной связи и обучения."}, {"id": 75, "department": "HR", "score": 6, "satisfaction": 2.8, "workLife": 2.2, "management": 3.2, "growth": 2.5, "month": "Март", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 76, "department": "HR", "score": 9, "satisfaction": 4.7, "workLife": 4.9, "management": 4.9, "growth": 4.0, "month": "Март", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 77, "department": "Finance", "score": 0, "satisfaction": 1, "workLife": 1.1, "management": 1.4, "growth": 1, "month": "Февраль", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 78, "department": "Finance", "score": 8, "satisfaction": 3.9, "workLife": 3.2, "management": 4.1, "growth": 4.1, "month": "Май", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 79, "department": "Finance", "score": 8, "satisfaction": 3.6, "workLife": 3.4, "management": 3.3, "growth": 3.4, "month": "Март", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 80, "department": "Marketing", "score": 9, "satisfaction": 3.7, "workLife": 4.2, "management": 3.8, "growth": 3.9, "month": "Февраль", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 81, "department": "HR", "score": 9, "satisfaction": 4.7, "workLife": 4.3, "management": 5, "growth": 4.5, "month": "Апрель", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 82, "department": "Marketing", "score": 9, "satisfaction": 4.3, "workLife": 4.0, "management": 3.9, "growth": 4.6, "month": "Март", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 83, "department": "HR", "score": 9, "satisfaction": 4.3, "workLife": 4.4, "management": 4.0, "growth": 4.0, "month": "Март", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 84, "department": "Marketing", "score": 5, "satisfaction": 2.7, "workLife": 2.4, "management": 3.1, "growth": 2.7, "month": "Март", "comment": "Хочется больше обратной связи и обучения."}, {"id": 85, "department": "IT", "score": 8, "satisfaction": 3.4, "workLife": 2.9, "management": 3.2, "growth": 3.2, "month": "Февраль", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 86, "department": "Marketing", "score": 8, "satisfaction": 3.7, "workLife": 4.0, "management": 3.1, "growth": 3.1, "month": "Февраль", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 87, "department": "Support", "score": 7, "satisfaction": 3.2, "workLife": 3.1, "management": 3.0, "growth": 3.3, "month": "Март", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 88, "department": "Support", "score": 6, "satisfaction": 2.6, "workLife": 2.1, "management": 2.8, "growth": 2.1, "month": "Май", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 89, "department": "HR", "score": 6, "satisfaction": 3.1, "workLife": 2.7, "management": 3.1, "growth": 3.2, "month": "Май", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 90, "department": "IT", "score": 10, "satisfaction": 4.4, "workLife": 4.1, "management": 4.1, "growth": 4.4, "month": "Февраль", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 91, "department": "IT", "score": 10, "satisfaction": 4.7, "workLife": 4.9, "management": 4.2, "growth": 4.9, "month": "Апрель", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 92, "department": "IT", "score": 9, "satisfaction": 4.2, "workLife": 4.0, "management": 3.7, "growth": 3.4, "month": "Апрель", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 93, "department": "IT", "score": 8, "satisfaction": 3.2, "workLife": 3.3, "management": 2.6, "growth": 2.5, "month": "Май", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 94, "department": "IT", "score": 10, "satisfaction": 4.2, "workLife": 4.5, "management": 4.2, "growth": 4.3, "month": "Февраль", "comment": "Хочется больше обратной связи и обучения."}, {"id": 95, "department": "Marketing", "score": 7, "satisfaction": 3.2, "workLife": 3.6, "management": 3.7, "growth": 2.7, "month": "Май", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 96, "department": "Finance", "score": 10, "satisfaction": 4.2, "workLife": 4.5, "management": 4.3, "growth": 3.6, "month": "Январь", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 97, "department": "HR", "score": 5, "satisfaction": 1.9, "workLife": 1.1, "management": 1.7, "growth": 1.8, "month": "Март", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 98, "department": "HR", "score": 7, "satisfaction": 3.0, "workLife": 3.4, "management": 2.4, "growth": 2.4, "month": "Март", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 99, "department": "Finance", "score": 7, "satisfaction": 3.8, "workLife": 3.6, "management": 3.8, "growth": 3.7, "month": "Март", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 100, "department": "IT", "score": 3, "satisfaction": 1.8, "workLife": 1.8, "management": 2.1, "growth": 2.1, "month": "Апрель", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 101, "department": "Marketing", "score": 9, "satisfaction": 4.4, "workLife": 4.9, "management": 4.3, "growth": 4.1, "month": "Январь", "comment": "Хочется больше обратной связи и обучения."}, {"id": 102, "department": "IT", "score": 10, "satisfaction": 4.9, "workLife": 4.9, "management": 4.2, "growth": 4.3, "month": "Май", "comment": "Хочется больше обратной связи и обучения."}, {"id": 103, "department": "IT", "score": 10, "satisfaction": 4.9, "workLife": 4.5, "management": 4.2, "growth": 5, "month": "Апрель", "comment": "Хочется больше обратной связи и обучения."}, {"id": 104, "department": "Support", "score": 6, "satisfaction": 2.6, "workLife": 3.2, "management": 2.4, "growth": 2.8, "month": "Январь", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 105, "department": "Sales", "score": 6, "satisfaction": 2.6, "workLife": 1.9, "management": 2.1, "growth": 2.2, "month": "Апрель", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 106, "department": "Support", "score": 10, "satisfaction": 5, "workLife": 5, "management": 4.8, "growth": 4.5, "month": "Март", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 107, "department": "Marketing", "score": 10, "satisfaction": 5, "workLife": 4.2, "management": 5, "growth": 4.7, "month": "Январь", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 108, "department": "Finance", "score": 5, "satisfaction": 2.7, "workLife": 2.8, "management": 2.9, "growth": 2.1, "month": "Май", "comment": "Команда сильная, но не хватает карьерного роста."}, {"id": 109, "department": "Sales", "score": 7, "satisfaction": 3.5, "workLife": 2.9, "management": 4.0, "growth": 3.4, "month": "Февраль", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 110, "department": "HR", "score": 7, "satisfaction": 2.7, "workLife": 2.5, "management": 2.3, "growth": 2.9, "month": "Январь", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 111, "department": "IT", "score": 9, "satisfaction": 3.8, "workLife": 4.3, "management": 3.5, "growth": 3.8, "month": "Апрель", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 112, "department": "Marketing", "score": 5, "satisfaction": 2.4, "workLife": 2.1, "management": 2.8, "growth": 2.2, "month": "Февраль", "comment": "Нужна более понятная коммуникация от руководства."}, {"id": 113, "department": "Sales", "score": 9, "satisfaction": 4.6, "workLife": 4.3, "management": 4.8, "growth": 4.0, "month": "Январь", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 114, "department": "Support", "score": 4, "satisfaction": 2.0, "workLife": 2.6, "management": 1.9, "growth": 1.3, "month": "Май", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 115, "department": "Sales", "score": 6, "satisfaction": 3.1, "workLife": 2.8, "management": 3.5, "growth": 3.3, "month": "Февраль", "comment": "Хочется больше обратной связи и обучения."}, {"id": 116, "department": "Marketing", "score": 5, "satisfaction": 2.7, "workLife": 2.0, "management": 2.9, "growth": 2.7, "month": "Апрель", "comment": "Высокая нагрузка влияет на мотивацию."}, {"id": 117, "department": "Support", "score": 8, "satisfaction": 3.9, "workLife": 3.3, "management": 4.4, "growth": 3.2, "month": "Май", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 118, "department": "IT", "score": 10, "satisfaction": 4.6, "workLife": 4.5, "management": 4.4, "growth": 4.6, "month": "Апрель", "comment": "Работать комфортно, процессы стали лучше."}, {"id": 119, "department": "HR", "score": 3, "satisfaction": 1.8, "workLife": 1.4, "management": 1.8, "growth": 1.4, "month": "Январь", "comment": "Хорошая атмосфера и поддержка коллег."}, {"id": 120, "department": "Support", "score": 9, "satisfaction": 4.0, "workLife": 3.6, "management": 4.2, "growth": 4.1, "month": "Май", "comment": "Нужна более понятная коммуникация от руководства."}]</script>
+  <script src="script.js"></script>
+</body>
+</html>
